@@ -16,8 +16,6 @@ export const CAMERA = {
 
 export const PLAYER = {
   radius: 0.23,
-  height: 0.9,
-  colour: 0x7189b8,
   maxSpeed: 2.2,
   acceleration: 18,
   friction: 14,

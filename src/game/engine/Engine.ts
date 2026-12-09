@@ -4,6 +4,7 @@ import type { GameCallbacks } from "@/game/bridge/callbacks";
 import { Input } from "@/game/engine/Input";
 import { Loop } from "@/game/engine/Loop";
 import { Player } from "@/game/player/Player";
+import type { CharacterModel } from "@/game/player/characters";
 import type { Vec2 } from "@/game/player/movement";
 import { World } from "@/game/world/World";
 import { ENTRANCE, ROOMS, SPAWN, WALLS } from "@/game/world/layout";
@@ -40,7 +41,8 @@ export class Engine {
 
   constructor(
     private readonly container: HTMLElement,
-    private readonly callbacks: GameCallbacks
+    private readonly callbacks: GameCallbacks,
+    playerModel: CharacterModel
   ) {
     this.renderer = new THREE.WebGLRenderer({ antialias: true });
     this.renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
@@ -64,7 +66,7 @@ export class Engine {
     this.world = new World(this.renderer.capabilities.getMaxAnisotropy());
     this.scene.add(this.world.group);
 
-    this.player = new Player(SPAWN);
+    this.player = new Player(SPAWN, playerModel);
     this.scene.add(this.player.object);
     this.cameraTarget.set(SPAWN.x, 0, SPAWN.y);
 

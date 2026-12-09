@@ -76,7 +76,7 @@ export type ToolId = (typeof TOOL_IDS)[number];
 
 export const FLAT_BOUNDS: AABB = { minX: -2.87, maxX: 3.55, minZ: -5.325, maxZ: 5.325 };
 export const ENTRANCE = { x: -0.12, z: -5.325, width: 1.26, height: 2.2 };
-export const SPAWN: Vec2 = { x: -0.12, y: -4.25 };
+export const SPAWN: Vec2 = { x: -0.12, y: -3.2 };
 export const NOOK_PARTITION_X = -0.6;
 
 export const ROOMS: RoomLayout[] = [
